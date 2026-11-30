@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Imran A. Sheikh | Investor, adviser and board member</title>
   <meta name="description" content="Imran A. Sheikh is the founder and chief executive of BlackOak Global, a Dubai-based real estate and investment group advising family offices and institutional capital.">
-  <meta name="theme-color" content="#101915">
+  <meta name="theme-color" content="#151f38">
 
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Imran A. Sheikh">
@@ -17,16 +17,12 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Arsenal:ital,wght@0,400;0,700;1,400&family=Roboto+Flex:opsz,wght@8..144,300..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,300..600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/assets/img/hero.jpg" fetchpriority="high">
   <link rel="stylesheet" href="/css/styles.css">
 
-  <!-- Show the opening sequence once per visit, not on every reload. -->
-  <script>
-    try {
-      if (sessionStorage.getItem('ias-seen')) document.documentElement.classList.add('seen');
-      else sessionStorage.setItem('ias-seen', '1');
-    } catch (e) {}
-  </script>
+  <!-- Sections fade in as they are reached, but only when scripts are running. -->
+  <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
   {
@@ -45,169 +41,318 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <div class="intro" aria-hidden="true">
-    <svg class="intro__mark" viewBox="0 0 64 64" focusable="false">
-      <ellipse cx="32" cy="32" rx="26" ry="24.5" transform="rotate(-18 32 32)"/>
-      <ellipse cx="32.5" cy="32" rx="18" ry="16.5" transform="rotate(-10 32 32)"/>
-      <ellipse cx="33" cy="32" rx="10" ry="9" transform="rotate(8 32 32)"/>
-      <circle cx="33" cy="32" r="1.6"/>
-    </svg>
-    <p>Imran A. Sheikh</p>
-    <span class="intro__bar"></span>
-  </div>
-
-  <div class="progress" id="progress" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
-
-  <header class="nav" id="nav">
-    <a class="nav__mark" href="#top">
+  <header class="header" id="header">
+    <button class="header__menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="header__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="header__menu-label">Menu</span>
+    </button>
+    <a class="wordmark" href="#top" aria-label="Imran A. Sheikh, back to the top">
       <span>Imran A. Sheikh</span>
-      <small>Dubai and London</small>
+      <small>Dubai · London</small>
     </a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#expertise">Expertise</a>
-      <a href="#career">Career</a>
-      <a href="#recognition">Recognition</a>
+    <nav class="header__links" aria-label="Shortcuts">
       <a href="#insights">Insights</a>
+      <a href="#about">About</a>
+      <a class="btn btn--small" href="#contact"><span class="when-wide">Get in touch</span><span class="when-narrow">Contact</span></a>
     </nav>
-    <a class="nav__cta" href="#contact">Contact</a>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </header>
 
   <div class="menu" id="menu" hidden>
-    <nav aria-label="Menu">
-      <a href="#about">About</a>
-      <a href="#expertise">Expertise</a>
-      <a href="#career">Career</a>
-      <a href="#recognition">Recognition</a>
-      <a href="#insights">Insights</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <div class="menu__inner">
+      <nav class="menu__nav" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#footprint">Footprint</a>
+        <a href="#career">Career</a>
+        <a href="#recognition">Recognition</a>
+        <a href="#insights">Insights</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="menu__aside">
+        <p class="eyebrow">Offices</p>
+        <p>Office 1406, Marina Plaza<br>Dubai Marina</p>
+        <p>71–75 Shelton Street<br>Covent Garden, London</p>
+        <p><a href="mailto:enquiries@blackoakglobal.com">enquiries@blackoakglobal.com</a></p>
+      </div>
+    </div>
   </div>
 
   <main id="main">
 
     <section class="hero" id="top">
-      <svg class="hero__rings" id="hero-rings" aria-hidden="true" focusable="false"></svg>
+      <div class="hero__media">
+        <!-- Placeholder photograph. A short looping video can replace it: see README. -->
+        <img src="/assets/img/hero.jpg" alt="" width="2400" height="1350" fetchpriority="high">
+      </div>
       <figure class="hero__portrait">
         <picture>
           <source srcset="/assets/imran_sheikh.avif" type="image/avif">
-          <img src="/assets/imran_sheikh.jpg" alt="Imran A. Sheikh" width="1280" height="800" onerror="this.closest('.hero').classList.add('no-photo')">
+          <img src="/assets/imran_sheikh.jpg" alt="Imran A. Sheikh" width="1280" height="800" fetchpriority="high">
         </picture>
       </figure>
-      <div class="wrap hero__inner">
-        <p class="eyebrow hero__fade">Founder and Chief Executive, BlackOak Global</p>
-        <h1 class="hero__name" aria-label="Imran A. Sheikh">
-          <span class="line"><span>Imran A.</span></span>
-          <span class="line"><span>Sheikh</span></span>
-        </h1>
-        <div class="hero__fade hero__fade--late">
-          <p class="hero__tagline">Investor. Adviser. Board member.</p>
-          <p class="hero__text">Two decades investing in real estate across Europe and the Middle East, for family offices and institutional capital.</p>
-          <div class="actions">
-            <a class="btn btn--solid" href="#contact">Get in touch</a>
-            <a class="btn" href="#about">Meet Imran</a>
-          </div>
-        </div>
+      <div class="hero__inner">
+        <p class="eyebrow eyebrow--onimage">Founder and Chief Executive, BlackOak Global</p>
+        <h1>Imran A. Sheikh</h1>
+        <p class="hero__tagline">Investor. Adviser. Board member.</p>
+        <p class="hero__since">Two decades in real estate across Europe and the Middle East</p>
+        <a class="btn btn--arrow" href="#about">Discover his work</a>
       </div>
-      <a class="hero__cue" href="#numbers" aria-label="Scroll to the numbers"><span></span>Scroll</a>
+      <a class="hero__cue" href="#intro" aria-label="Scroll to the introduction"><span></span></a>
     </section>
 
-    <section class="marquee" aria-label="Recognition and institutions across Imran's career">
-      <div class="marquee__track">
-        <div class="marquee__group">
-          <span>Spear's 500 Property Index 2026</span>
-          <span>Real Estate CEO of the Year 2023</span>
-          <span>London Business School</span>
-          <span>Emirates REIT</span>
-          <span>International Property Show Dubai</span>
-          <span>Dubai Healthcare City</span>
-          <span>Spear's Magazine</span>
-          <span>Property Time</span>
-        </div>
-        <div class="marquee__group" aria-hidden="true">
-          <span>Spear's 500 Property Index 2026</span>
-          <span>Real Estate CEO of the Year 2023</span>
-          <span>London Business School</span>
-          <span>Emirates REIT</span>
-          <span>International Property Show Dubai</span>
-          <span>Dubai Healthcare City</span>
-          <span>Spear's Magazine</span>
-          <span>Property Time</span>
-        </div>
+    <section class="intro" id="intro" aria-label="Introduction">
+      <p data-reveal>Imran A. Sheikh is the founder and chief executive of BlackOak Global, a Dubai-based real estate and investment group advising family offices and institutional capital.</p>
+    </section>
+
+    <section class="split" id="about" aria-labelledby="about-title">
+      <figure class="split__media">
+        <img src="/assets/img/ips-speaking.jpg" alt="Imran A. Sheikh speaking on stage at International Property Show Dubai 2026" width="800" height="999" loading="lazy">
+      </figure>
+      <div class="split__text" data-reveal>
+        <p class="eyebrow eyebrow--rule">About</p>
+        <h2 id="about-title">Institutional strategy. Boutique execution.</h2>
+        <p>Over two decades Imran has acquired more than $1 billion of real estate directly, and helped place more than $800 million of venture and growth-stage capital into real estate, technology, beauty, education and consulting.</p>
+        <p>Before BlackOak he was Chief Investment Officer at Peninsula Real Estate and at Dubai Healthcare City, led investments and acquisitions at Equitativa, the manager of Emirates REIT, and ran investments for a prominent Saudi family office across the UK, the US and the Middle East.</p>
+        <p>He holds an MBA in Finance from London Business School, sits on a number of boards, and speaks regularly at investment conferences on REITs and real estate capital.</p>
+        <p class="links">
+          <a class="textlink" href="#career">See his career</a>
+          <a class="textlink" href="https://www.linkedin.com/in/imranalisheikh/" target="_blank" rel="noopener">LinkedIn profile</a>
+        </p>
+        <p class="motto">Investor <i>•</i> Adviser <i>•</i> Board member <i>•</i> REIT specialist</p>
       </div>
     </section>
 
-    <section class="band band--oak numbers" id="numbers" aria-labelledby="numbers-title">
+    <section class="expertise" id="expertise" aria-labelledby="expertise-title">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow eyebrow--rule">What Imran does</p>
+        <h2 id="expertise-title">Four roles. <span>One discipline.</span></h2>
+        <p>Underwrite carefully, structure properly, stay accountable for the outcome.</p>
+      </header>
+
+      <article class="practice">
+        <div class="practice__text" data-reveal>
+          <p class="practice__no">01</p>
+          <h3>Investor</h3>
+          <p>A principal investor in private-equity real estate across the UAE, the UK and selected international markets, from acquisition through development to long-term asset management.</p>
+          <ul class="chips">
+            <li>Acquisitions</li>
+            <li>Deal structuring</li>
+            <li>Due diligence</li>
+          </ul>
+        </div>
+        <figure class="practice__media">
+          <img src="/assets/img/investor.jpg" alt="" width="1600" height="1200" loading="lazy">
+        </figure>
+      </article>
+
+      <article class="practice">
+        <div class="practice__text" data-reveal>
+          <p class="practice__no">02</p>
+          <h3>Adviser</h3>
+          <p>Advises family offices and institutional investors on strategy and complex transactions, and on what makes an asset investable: the business plan, governance, downside protection and exit.</p>
+          <ul class="chips">
+            <li>Family offices</li>
+            <li>Institutional capital</li>
+            <li>Cross-border mandates</li>
+          </ul>
+        </div>
+        <figure class="practice__media">
+          <img src="/assets/img/adviser.jpg" alt="" width="960" height="643" loading="lazy">
+        </figure>
+      </article>
+
+      <article class="practice">
+        <div class="practice__text" data-reveal>
+          <p class="practice__no">03</p>
+          <h3>Board member</h3>
+          <p>Executive Chairman of BlackOak Real Estate, and a founding shareholder and board member of CTZN Cosmetics in London. He brings an investor's view of governance to operating companies.</p>
+          <ul class="chips">
+            <li>Governance</li>
+            <li>Growth capital</li>
+            <li>Shareholder relations</li>
+          </ul>
+        </div>
+        <figure class="practice__media">
+          <img src="/assets/img/board.jpg" alt="" width="960" height="640" loading="lazy">
+        </figure>
+      </article>
+
+      <article class="practice">
+        <div class="practice__text" data-reveal>
+          <p class="practice__no">04</p>
+          <h3>REIT specialist</h3>
+          <p>Led investments and acquisitions at Equitativa, manager of Emirates REIT, the UAE's first regulated REIT. Today he structures private funds and REITs for institutional clients, including a regulated build-to-suit fund.</p>
+          <ul class="chips">
+            <li>REITs</li>
+            <li>Private funds</li>
+            <li>Regulated vehicles</li>
+          </ul>
+        </div>
+        <figure class="practice__media">
+          <img src="/assets/img/reit.jpg" alt="" width="1024" height="683" loading="lazy">
+        </figure>
+      </article>
+    </section>
+
+    <section class="band band--navy numbers" id="numbers" aria-labelledby="numbers-title">
       <div class="wrap">
-        <header class="head" data-reveal>
-          <div>
-            <p class="eyebrow">By the numbers</p>
-            <h2 id="numbers-title">Capital, measured.</h2>
-          </div>
+        <header class="section-head section-head--centre" data-reveal>
+          <p class="eyebrow eyebrow--rule">By the numbers</p>
+          <h2 id="numbers-title">Capital, measured.</h2>
           <p>Acquisitions, funds and advisory between London and the Gulf, for a small number of principals.</p>
         </header>
         <dl class="figures" data-reveal>
           <div class="figure">
-            <dt class="gold"><span class="count" data-to="100" data-prefix="$" data-suffix="m">$100m</span></dt>
+            <dt><span class="count" data-to="100" data-prefix="$" data-suffix="m">$100m</span></dt>
             <dd>Portfolio under management</dd>
           </div>
           <div class="figure">
-            <dt class="gold"><span class="count" data-to="1" data-prefix="$" data-suffix="bn+">$1bn+</span></dt>
+            <dt><span class="count" data-to="1" data-prefix="$" data-suffix="bn+">$1bn+</span></dt>
             <dd>Real estate acquired directly</dd>
           </div>
           <div class="figure">
-            <dt class="gold"><span class="count" data-to="800" data-prefix="$" data-suffix="m+">$800m+</span></dt>
+            <dt><span class="count" data-to="800" data-prefix="$" data-suffix="m+">$800m+</span></dt>
             <dd>Venture and growth capital facilitated</dd>
           </div>
           <div class="figure">
-            <dt class="gold"><span class="count" data-to="20" data-suffix="+">20+</span></dt>
+            <dt><span class="count" data-to="20" data-suffix="+">20+</span></dt>
             <dd>Years across Europe and the Middle East</dd>
           </div>
         </dl>
       </div>
     </section>
 
-    <section class="band band--paper about" id="about" aria-labelledby="about-title">
-      <div class="wrap about__grid">
-        <div class="about__intro" data-reveal>
-          <p class="eyebrow">About</p>
-          <h2 id="about-title">Imran A. Sheikh</h2>
-          <p class="about__roles">Investor, adviser, board member and REIT specialist</p>
-          <figure class="about__photo" id="about-photo" data-src="" hidden>
-            <img alt="Imran A. Sheikh" loading="lazy">
+    <section class="footprint" id="footprint" aria-labelledby="footprint-title">
+      <div class="collage">
+        <div class="collage__col collage__col--left">
+          <figure class="shot" data-reveal>
+            <img src="/assets/img/dubai.jpg" alt="Dubai Marina" width="1600" height="1200" loading="lazy">
+            <figcaption><b>Dubai</b> Home base and BlackOak headquarters, Dubai Marina</figcaption>
           </figure>
-          <div class="actions">
-            <a class="btn btn--solid" href="#career">See his career</a>
-            <a class="btn" href="https://www.linkedin.com/in/imranalisheikh/" target="_blank" rel="noopener">LinkedIn profile</a>
-          </div>
+          <figure class="shot shot--small" data-reveal>
+            <img src="/assets/img/london.jpg" alt="A London street with St Paul's Cathedral beyond" width="1024" height="683" loading="lazy">
+            <figcaption><b>London</b> BlackOak's Covent Garden office, and his MBA at London Business School</figcaption>
+          </figure>
+          <figure class="shot shot--medium" data-reveal>
+            <img src="/assets/img/rak.jpg" alt="The mountain road at Jebel Jais, Ras Al Khaimah" width="1600" height="1200" loading="lazy">
+            <figcaption><b>Ras Al Khaimah</b> Upcoming development in partnership with Tonino Lamborghini</figcaption>
+          </figure>
         </div>
-        <div class="about__body" data-reveal>
-          <div class="about__block">
-            <h3>Institutional strategy, boutique execution.</h3>
-            <p>Imran A. Sheikh is the founder and chief executive of BlackOak Global, a Dubai-based real estate and investment group that advises family offices and institutional capital across the Gulf, the United Kingdom, Europe and North Africa.</p>
+        <div class="collage__col collage__col--right">
+          <div class="collage__text" data-reveal>
+            <p class="eyebrow">Footprint</p>
+            <h2 id="footprint-title">Between London and the Gulf</h2>
+            <p>Imran's career runs along one corridor. BlackOak advises capital across the Gulf, the United Kingdom, Europe and North Africa.</p>
+            <a class="readmore" href="#career">See his career</a>
           </div>
-          <div class="about__block">
-            <h3>Track record.</h3>
-            <p>Over two decades he has acquired more than $1 billion of real estate directly, and helped place more than $800 million of venture and growth-stage capital into real estate, technology, beauty, education and consulting.</p>
-          </div>
-          <div class="about__block">
-            <h3>Before BlackOak.</h3>
-            <p>He was Chief Investment Officer at Peninsula Real Estate and at Dubai Healthcare City, led investments and acquisitions at Equitativa, the manager of Emirates REIT, and ran investments for a prominent Saudi family office across the UK, the US and the Middle East.</p>
-          </div>
-          <div class="about__block">
-            <h3>Boards and education.</h3>
-            <p>He holds an MBA in Finance from London Business School, sits on a number of boards, and speaks regularly at investment conferences on REITs and real estate capital.</p>
-          </div>
+          <figure class="shot" data-reveal>
+            <img src="/assets/img/abudhabi.jpg" alt="The Abu Dhabi waterfront" width="1024" height="683" loading="lazy">
+            <figcaption><b>Abu Dhabi</b> Senior Consultant at TAQA, and a core BlackOak market</figcaption>
+          </figure>
+          <figure class="shot shot--medium" data-reveal>
+            <img src="/assets/img/riyadh.jpg" alt="Riyadh seen from above at dusk" width="1024" height="680" loading="lazy">
+            <figcaption><b>Riyadh</b> Investments and strategy for the Al Rashed group, 2010 to 2012</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
+    <section class="band band--linen" id="career" aria-labelledby="career-title">
+      <div class="wrap career">
+        <header class="career__head" data-reveal>
+          <p class="eyebrow eyebrow--rule">Career</p>
+          <h2 id="career-title">From 2008 to today</h2>
+          <p>Ten roles across principal investment, fund management and family-office capital, in Dubai, Riyadh and London.</p>
+        </header>
+
+        <ol class="roles">
+          <li class="role" data-reveal>
+            <p class="role__years">2021 to present</p>
+            <div>
+              <h3>BlackOak Global</h3>
+              <p class="role__title">Founder and Chief Executive Officer, Dubai and London</p>
+              <p>An international investment and real estate group. The firm is structuring the region's first regulated build-to-suit real estate fund, alongside private funds and REITs for institutional clients.</p>
+            </div>
+          </li>
+          <li class="role" data-reveal>
+            <p class="role__years">2021 to present</p>
+            <div>
+              <h3>BlackOak Real Estate</h3>
+              <p class="role__title">Founder and Executive Chairman, Dubai</p>
+              <p>A boutique brokerage and development company for high-value residential and special-situations transactions. Its upcoming project in Ras Al Khaimah was announced in partnership with Tonino Lamborghini.</p>
+            </div>
+          </li>
+          <li class="role" data-reveal>
+            <p class="role__years">2017 to present</p>
+            <div>
+              <h3>CTZN Cosmetics</h3>
+              <p class="role__title">Founding Shareholder and Board Member, London</p>
+              <p>Backed the London beauty brand from its founding and has sat on its board since.</p>
+            </div>
+          </li>
+          <li class="role" data-reveal>
+            <p class="role__years">2019 to 2021</p>
+            <div>
+              <h3>Peninsula Real Estate</h3>
+              <p class="role__title">Chief Investment Officer, Dubai</p>
+              <p>Built a risk-weighted, diversified real estate portfolio across the Middle East.</p>
+            </div>
+          </li>
+          <li class="role" data-reveal>
+            <p class="role__years">2019</p>
+            <div>
+              <h3>Dubai Healthcare City</h3>
+              <p class="role__title">Chief Investment Officer, Dubai</p>
+              <p>Oversaw investment strategy for the free zone, whose portfolio spans clinical, commercial, retail and business-centre space and freehold land.</p>
+            </div>
+          </li>
+          <li class="role" data-reveal>
+            <p class="role__years">2016 to 2019</p>
+            <div>
+              <h3>Equitativa Group</h3>
+              <p class="role__title">Head of Investments and Acquisitions, Dubai</p>
+              <p>Led acquisitions for Emirates REIT, the UAE's first regulated REIT, listed on Nasdaq Dubai, with a portfolio then valued at more than AED 3.4 billion.</p>
+            </div>
+          </li>
+          <li class="role" data-reveal>
+            <p class="role__years">2012 to 2016</p>
+            <div>
+              <h3>Dereyah East Ventures</h3>
+              <p class="role__title">Managing Director, Dubai</p>
+              <p>Invested in and managed real estate in the UAE and internationally for the Al Rashed family office.</p>
+            </div>
+          </li>
+          <li class="role" data-reveal>
+            <p class="role__years">2010 to 2012</p>
+            <div>
+              <h3>Abdulaziz &amp; Faisal Sons of Abdullah Saad Al Rashed Co.</h3>
+              <p class="role__title">Executive Director, Investments and Strategy, Riyadh</p>
+              <p>Investment and strategy for a diversified Saudi group working in contracting, water engineering, manufacturing, trading and real estate.</p>
+            </div>
+          </li>
+          <li class="role" data-reveal>
+            <p class="role__years">2008 to 2010</p>
+            <div>
+              <h3>Levitas Investments</h3>
+              <p class="role__title">Managing Partner, Dubai</p>
+            </div>
+          </li>
+          <li class="role" data-reveal>
+            <p class="role__years">2008 to 2009</p>
+            <div>
+              <h3>TAQA</h3>
+              <p class="role__title">Senior Consultant, UAE</p>
+              <p>The Abu Dhabi-listed international energy and water company.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <section class="statement" aria-label="In his words">
-      <svg class="statement__rings" id="statement-rings" aria-hidden="true" focusable="false"></svg>
-      <figure class="wrap statement__inner" data-reveal>
-        <span class="statement__mark gold" aria-hidden="true">“</span>
+      <img class="statement__media" src="/assets/img/statement.jpg" alt="" width="2000" height="1333" loading="lazy">
+      <figure class="statement__inner" data-reveal>
+        <span class="statement__mark" aria-hidden="true">“</span>
         <blockquote>
           <p>The gap between a compelling asset and an investable opportunity.</p>
         </blockquote>
@@ -215,191 +360,22 @@
       </figure>
     </section>
 
-    <section class="band band--stone expertise" id="expertise" aria-labelledby="expertise-title">
+    <section class="band band--paper" id="recognition" aria-labelledby="recognition-title">
       <div class="wrap">
-        <header class="head" data-reveal>
-          <div>
-            <p class="eyebrow">Expertise</p>
-            <h2 id="expertise-title">What Imran does</h2>
-          </div>
-          <p>Four roles that draw on the same discipline: underwrite carefully, structure properly, stay accountable for the outcome.</p>
-        </header>
-        <div class="cards" data-reveal>
-          <article class="card">
-            <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-              <path d="M5 42h38M9 42V24h9v18M20 42V8h10v34M32 42V28h7v14M23 14h4M23 20h4M23 26h4M23 32h4"/>
-            </svg>
-            <h3>Investor</h3>
-            <p>A principal investor in private-equity real estate across the UAE, the UK and selected international markets, from acquisition through development to long-term asset management.</p>
-            <p class="card__detail">Acquisitions, deal structuring, due diligence</p>
-          </article>
-          <article class="card">
-            <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-              <circle cx="24" cy="24" r="18"/>
-              <path d="M31 17l-4 10-10 4 4-10zM24 6v4M24 38v4M6 24h4M38 24h4"/>
-            </svg>
-            <h3>Adviser</h3>
-            <p>Advises family offices and institutional investors on strategy and complex transactions, and on what makes an asset investable: the business plan, governance, downside protection and exit.</p>
-            <p class="card__detail">Family offices, institutional capital, cross-border mandates</p>
-          </article>
-          <article class="card">
-            <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-              <circle cx="24" cy="24" r="9"/>
-              <circle cx="41" cy="24" r="2.6"/><circle cx="32.5" cy="38.7" r="2.6"/><circle cx="15.5" cy="38.7" r="2.6"/>
-              <circle cx="7" cy="24" r="2.6"/><circle cx="15.5" cy="9.3" r="2.6"/><circle cx="32.5" cy="9.3" r="2.6"/>
-            </svg>
-            <h3>Board member</h3>
-            <p>Executive Chairman of BlackOak Real Estate, and a founding shareholder and board member of CTZN Cosmetics in London. He brings an investor's view of governance to operating companies.</p>
-            <p class="card__detail">Governance, growth capital, shareholder relations</p>
-          </article>
-          <article class="card">
-            <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-              <path d="M24 5l19 9.5L24 24 5 14.5zM5 24l19 9.5L43 24M5 33.5L24 43l19-9.5"/>
-            </svg>
-            <h3>REIT specialist</h3>
-            <p>Led investments and acquisitions at Equitativa, manager of Emirates REIT, the UAE's first regulated REIT. Today he structures private funds and REITs for institutional clients, including a regulated build-to-suit fund.</p>
-            <p class="card__detail">REITs, private funds, regulated vehicles</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="band band--deep footprint" id="footprint" aria-labelledby="footprint-title">
-      <div class="wrap footprint__grid">
-        <div data-reveal>
-          <p class="eyebrow">Footprint</p>
-          <h2 id="footprint-title">Between London and the Gulf</h2>
-          <p class="footprint__lead">Imran's career runs along one corridor. BlackOak advises capital across the Gulf, the United Kingdom, Europe and North Africa.</p>
-          <ul class="markets" id="markets">
-            <li data-city="dubai" tabindex="0">
-              <h3>Dubai</h3>
-              <p>Home base and BlackOak headquarters, Dubai Marina.</p>
-            </li>
-            <li data-city="london" tabindex="0">
-              <h3>London</h3>
-              <p>BlackOak's Covent Garden office, and his MBA at London Business School.</p>
-            </li>
-            <li data-city="abudhabi" tabindex="0">
-              <h3>Abu Dhabi</h3>
-              <p>Senior Consultant at TAQA, and a core BlackOak market.</p>
-            </li>
-            <li data-city="riyadh" tabindex="0">
-              <h3>Riyadh</h3>
-              <p>Investments and strategy for the Al Rashed group, 2010 to 2012.</p>
-            </li>
-            <li data-city="rak" tabindex="0">
-              <h3>Ras Al Khaimah</h3>
-              <p>Upcoming development in partnership with Tonino Lamborghini.</p>
-            </li>
-          </ul>
-        </div>
-        <figure class="globe" data-reveal>
-          <canvas id="globe" role="img" aria-label="Globe showing London, Riyadh and the United Arab Emirates linked by arcs"></canvas>
-        </figure>
-      </div>
-    </section>
-
-    <section class="band band--oak career" id="career" aria-labelledby="career-title">
-      <div class="wrap">
-        <header class="head" data-reveal>
-          <div>
-            <p class="eyebrow">Career</p>
-            <h2 id="career-title">Ring by ring</h2>
-          </div>
-          <p>An oak records every year it has lived through. Each ring here is a year of Imran's career, with 2008 at the centre and this year at the bark.</p>
-        </header>
-        <div class="career__grid">
-          <figure class="career__figure">
-            <svg class="career__rings" id="career-rings" aria-hidden="true" focusable="false"></svg>
-            <figcaption class="career__caption">
-              <span id="career-years">2021 to present</span>
-              <span id="career-org">BlackOak Global</span>
-            </figcaption>
-          </figure>
-
-          <ol class="roles" id="roles">
-            <li class="role" data-from="2021" data-to="2026" data-years="2021 to present" data-org="BlackOak Global">
-              <p class="role__years">2021 to present</p>
-              <h3 class="role__org">BlackOak Global</h3>
-              <p class="role__title">Founder and Chief Executive Officer, Dubai and London</p>
-              <p>An international investment and real estate group. The firm is structuring the region's first regulated build-to-suit real estate fund, alongside private funds and REITs for institutional clients.</p>
-            </li>
-            <li class="role" data-from="2021" data-to="2026" data-years="2021 to present" data-org="BlackOak Real Estate">
-              <p class="role__years">2021 to present</p>
-              <h3 class="role__org">BlackOak Real Estate</h3>
-              <p class="role__title">Founder and Executive Chairman, Dubai</p>
-              <p>A boutique brokerage and development company for high-value residential and special-situations transactions. Its upcoming project in Ras Al Khaimah was announced in partnership with Tonino Lamborghini.</p>
-            </li>
-            <li class="role" data-from="2017" data-to="2026" data-years="2017 to present" data-org="CTZN Cosmetics">
-              <p class="role__years">2017 to present</p>
-              <h3 class="role__org">CTZN Cosmetics</h3>
-              <p class="role__title">Founding Shareholder and Board Member, London</p>
-              <p>Backed the London beauty brand from its founding and has sat on its board since.</p>
-            </li>
-            <li class="role" data-from="2019" data-to="2021" data-years="2019 to 2021" data-org="Peninsula Real Estate">
-              <p class="role__years">2019 to 2021</p>
-              <h3 class="role__org">Peninsula Real Estate</h3>
-              <p class="role__title">Chief Investment Officer, Dubai</p>
-              <p>Built a risk-weighted, diversified real estate portfolio across the Middle East.</p>
-            </li>
-            <li class="role" data-from="2019" data-to="2019" data-years="2019" data-org="Dubai Healthcare City">
-              <p class="role__years">2019</p>
-              <h3 class="role__org">Dubai Healthcare City</h3>
-              <p class="role__title">Chief Investment Officer, Dubai</p>
-              <p>Oversaw investment strategy for the free zone, whose portfolio spans clinical, commercial, retail and business-centre space and freehold land.</p>
-            </li>
-            <li class="role" data-from="2016" data-to="2019" data-years="2016 to 2019" data-org="Equitativa Group">
-              <p class="role__years">2016 to 2019</p>
-              <h3 class="role__org">Equitativa Group</h3>
-              <p class="role__title">Head of Investments and Acquisitions, Dubai</p>
-              <p>Led acquisitions for Emirates REIT, the UAE's first regulated REIT, listed on Nasdaq Dubai, with a portfolio then valued at more than AED 3.4 billion.</p>
-            </li>
-            <li class="role" data-from="2012" data-to="2016" data-years="2012 to 2016" data-org="Dereyah East Ventures">
-              <p class="role__years">2012 to 2016</p>
-              <h3 class="role__org">Dereyah East Ventures</h3>
-              <p class="role__title">Managing Director, Dubai</p>
-              <p>Invested in and managed real estate in the UAE and internationally for the Al Rashed family office.</p>
-            </li>
-            <li class="role" data-from="2010" data-to="2012" data-years="2010 to 2012" data-org="A&amp;F Al Rashed">
-              <p class="role__years">2010 to 2012</p>
-              <h3 class="role__org">Abdulaziz &amp; Faisal Sons of Abdullah Saad Al Rashed Co.</h3>
-              <p class="role__title">Executive Director, Investments and Strategy, Riyadh</p>
-              <p>Investment and strategy for a diversified Saudi group working in contracting, water engineering, manufacturing, trading and real estate.</p>
-            </li>
-            <li class="role" data-from="2008" data-to="2010" data-years="2008 to 2010" data-org="Levitas Investments">
-              <p class="role__years">2008 to 2010</p>
-              <h3 class="role__org">Levitas Investments</h3>
-              <p class="role__title">Managing Partner, Dubai</p>
-            </li>
-            <li class="role" data-from="2008" data-to="2009" data-years="2008 to 2009" data-org="TAQA">
-              <p class="role__years">2008 to 2009</p>
-              <h3 class="role__org">TAQA</h3>
-              <p class="role__title">Senior Consultant, UAE</p>
-              <p>The Abu Dhabi-listed international energy and water company.</p>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="band band--stone recognition" id="recognition" aria-labelledby="recognition-title">
-      <div class="wrap">
-        <header class="head" data-reveal>
-          <div>
-            <p class="eyebrow">Recognition</p>
-            <h2 id="recognition-title">Honours, press and speaking</h2>
-          </div>
+        <header class="section-head section-head--centre" data-reveal>
+          <p class="eyebrow eyebrow--rule">Recognition</p>
+          <h2 id="recognition-title">Honours, press and speaking</h2>
         </header>
 
-        <div class="lists" data-reveal>
-          <div class="list">
+        <div class="columns" data-reveal>
+          <div class="column">
             <h3>Honours</h3>
             <ul>
               <li>Spear's 500 Property Index <span>Listed among leading advisers to high-net-worth clients, 2026</span></li>
               <li>Real Estate CEO of the Year <span>2023</span></li>
             </ul>
           </div>
-          <div class="list">
+          <div class="column">
             <h3>Press and speaking</h3>
             <ul>
               <li>International Property Show Dubai <span>Panellist on institutional capital in real estate, 2026</span></li>
@@ -407,7 +383,7 @@
               <li>Property Time <span>Profile: “Where Institutional Strategy Meets Boutique Execution”</span></li>
             </ul>
           </div>
-          <div class="list">
+          <div class="column">
             <h3>Education</h3>
             <ul>
               <li>London Business School <span>MBA, Finance, 2015</span></li>
@@ -418,33 +394,33 @@
       </div>
     </section>
 
-    <section class="band band--paper insights" id="insights" aria-labelledby="insights-title">
+    <section class="band band--linen insights" id="insights" aria-labelledby="insights-title">
       <div class="wrap">
-        <div class="feature" data-reveal>
+        <header class="section-head section-head--centre" data-reveal>
+          <h2 id="insights-title">News &amp; Insights</h2>
+          <p class="eyebrow">Latest from Imran</p>
+        </header>
+
+        <!-- Each item below is one of Imran's LinkedIn posts, summarised, with a link to the original. -->
+
+        <article class="feature" data-reveal>
+          <figure class="feature__media">
+            <img src="/assets/img/offices.jpg" alt="" width="1024" height="683" loading="lazy">
+          </figure>
           <div class="feature__text">
-            <p class="eyebrow">Market intelligence</p>
-            <h2 id="insights-title">Dubai offices: still tight, but no longer one-directional</h2>
-            <p>For investors, the opportunity is shifting from riding the market to selecting the right project. Pricing, payment terms, delivery timing and achievable income now matter more than headline growth.</p>
+            <p class="meta">Market snapshot <i>·</i> 16 November 2026</p>
+            <h3>Dubai offices: still tight, but no longer one-directional</h3>
+            <p>For investors, the opportunity is shifting from riding the market to selecting the right project. Off-plan offices now trade at nearly double the price per sq ft of ready stock, and completions across the 19 strata projects tracked are clustered in 2029.</p>
             <dl class="datapoints">
               <div><dt>~95%</dt><dd>Occupancy</dd></div>
               <div><dt>AED 2,005</dt><dd>Average sale price per sq ft, Q3</dd></div>
-              <div><dt>+8.9%</dt><dd>Year on year</dd></div>
+              <div><dt>+8.9%</dt><dd>Year on year, with growth moderating</dd></div>
             </dl>
+            <a class="textlink" href="https://www.linkedin.com/posts/imranalisheikh_commercial-real-estate-market-snapshot-activity-7527992238644129792-_eTw" target="_blank" rel="noopener">Read the snapshot on LinkedIn</a>
           </div>
-          <a class="feature__card" href="https://www.linkedin.com/in/imranalisheikh/recent-activity/all/" target="_blank" rel="noopener">
-            <span class="feature__label">Latest report, November 2026</span>
-            <span class="feature__title">Commercial Real Estate Market Snapshot</span>
-            <span class="feature__cta">Read it on LinkedIn</span>
-          </a>
-        </div>
+        </article>
 
-        <div class="research" data-reveal>
-          <div class="research__text">
-            <p class="piece__meta">Report, March 2026</p>
-            <h3>Capital &amp; Conflict: The UAE Investor's Conviction</h3>
-            <p>How UAE property fundamentals have held through each market shock of the past 25 years, and why Dubai and Abu Dhabi still price well below competing gateway cities.</p>
-            <a class="textlink" href="https://www.blackoakglobal.com/" target="_blank" rel="noopener">Read the report at BlackOak Global</a>
-          </div>
+        <article class="feature feature--flip" data-reveal>
           <figure class="chart">
             <figcaption>
               <h4>Price per sq ft in gateway cities, US dollars</h4>
@@ -462,68 +438,107 @@
             </ul>
             <p class="chart__source">Source: BlackOak, Capital &amp; Conflict, March 2026.</p>
           </figure>
+          <div class="feature__text">
+            <p class="meta">Report <i>·</i> 7 March 2026</p>
+            <h3>Capital &amp; Conflict: The UAE Investor's Conviction</h3>
+            <p>While the headlines spoke of conflict, the data pointed the other way. UAE property has come out of every past shock higher than it went in, and Dubai and Abu Dhabi still price well below competing gateway cities.</p>
+            <dl class="datapoints">
+              <div><dt>$38.7bn</dt><dd>Abu Dhabi transactions in 2025, up 44%</dd></div>
+              <div><dt>6–7%</dt><dd>Gross rental yields, against 2.5–3.5% in competing hubs</dd></div>
+              <div><dt>3 of 4</dt><dd>Scenarios modelled that are constructive or positive</dd></div>
+            </dl>
+            <a class="textlink" href="https://www.linkedin.com/posts/imranalisheikh_capital-conflict-the-uae-investors-conviction-activity-7436128301905006592-hqdX" target="_blank" rel="noopener">Read the report on LinkedIn</a>
+          </div>
+        </article>
+
+        <div class="cards" data-reveal>
+          <a class="card card--chart" href="https://www.linkedin.com/posts/imranalisheikh_dubairealestate-uaeproperty-abudhabirealestate-activity-7508155819981623296-tHY0" target="_blank" rel="noopener">
+            <figure><img src="/assets/img/briefing.jpg" alt="Line chart of the BlackOak Prime Capital Index for 2026, showing villas at a new high" width="800" height="466" loading="lazy"></figure>
+            <span class="meta">Weekly briefing <i>·</i> 22 September 2026</span>
+            <h3>The BlackOak Market Briefing</h3>
+            <p>Dubai has recorded its first annual price fall since 2021, yet prime values and rents keep rising. A free weekly read on the UAE residential market, built on official data and two BlackOak indices.</p>
+          </a>
+          <a class="card" href="https://www.linkedin.com/posts/imranalisheikh_internationalpropertyshow-ipsdubai-dubairealestate-activity-7503728081921155073-lMt9" target="_blank" rel="noopener">
+            <figure><img src="/assets/img/ips-panel.jpg" alt="Imran A. Sheikh on a panel at International Property Show Dubai 2026" width="800" height="640" loading="lazy"></figure>
+            <span class="meta">Speaking <i>·</i> 10 September 2026</span>
+            <h3>What institutional capital looks for in real estate</h3>
+            <p>On stage at International Property Show Dubai: capital wants clarity on the business plan, governance, downside protection and exit, not only a strong location.</p>
+          </a>
+          <a class="card" href="https://www.linkedin.com/posts/imranalisheikh_spears500-spears500-spearsindex-activity-7437829288285962240-bWX3" target="_blank" rel="noopener">
+            <figure><img src="/assets/img/spears.jpg" alt="Spear's Property Investment, Finance and Management index 2026" width="800" height="533" loading="lazy"></figure>
+            <span class="meta">Recognition <i>·</i> 12 March 2026</span>
+            <h3>Named in the Spear's 500 Property Index 2026</h3>
+            <p>Listed among the leading property investment, finance and management advisers to high-net-worth clients.</p>
+          </a>
+          <a class="card" href="https://www.linkedin.com/pulse/ras-al-khaimah-new-era-growth-luxury-arrival-wynn-marjan-a-sheikh-ppzqf" target="_blank" rel="noopener">
+            <figure><img src="/assets/img/coast.jpg" alt="" width="1024" height="683" loading="lazy"></figure>
+            <span class="meta">Article <i>·</i> 31 October 2024</span>
+            <h3>Ras Al Khaimah: a new era of growth and luxury</h3>
+            <p>What the arrival of Wynn Al Marjan Island Resort means for the emirate.</p>
+          </a>
         </div>
 
-        <div class="pieces" data-reveal>
-          <a class="piece" href="https://www.linkedin.com/in/imranalisheikh/recent-activity/all/" target="_blank" rel="noopener">
-            <span class="piece__meta">Weekly briefing</span>
-            <h3>The BlackOak Market Briefing</h3>
-            <p>A weekly read on the UAE residential market, built on the BlackOak Prime Capital and Confidence indices.</p>
-          </a>
-          <a class="piece" href="https://www.linkedin.com/in/imranalisheikh/recent-activity/all/" target="_blank" rel="noopener">
-            <span class="piece__meta">Article</span>
-            <h3>Ras Al Khaimah: a new era of growth and luxury</h3>
-            <p>What the arrival of Wynn Al Marjan Island means for the emirate.</p>
-          </a>
+        <div class="news" data-reveal>
+          <h3 class="news__title">From BlackOak</h3>
+          <ul>
+            <li><a href="https://www.linkedin.com/posts/blackoak-real-estate_were-proud-to-welcome-roy-khalaf-to-blackoak-activity-7528775663793917953-pTY7" target="_blank" rel="noopener"><span class="news__date">18 November 2026</span><span class="news__text">Roy Khalaf joins BlackOak Real Estate as Associate Partner</span></a></li>
+            <li><a href="https://www.linkedin.com/posts/blackoak-real-estate_dayan-candamil-joins-blackoak-real-estate-activity-7424340303270117376-HY8r" target="_blank" rel="noopener"><span class="news__date">3 February 2026</span><span class="news__text">Dayan Candamil joins BlackOak Real Estate as Associate Partner</span></a></li>
+            <li><a href="https://www.linkedin.com/posts/blackoak-real-estate_blackoakrealestate-strategicupdate-institutionaladvisory-activity-7424030125026967553-74ib" target="_blank" rel="noopener"><span class="news__date">2 February 2026</span><span class="news__text">BlackOak Real Estate announces a strategic association with Sarah Malik</span></a></li>
+          </ul>
         </div>
+
+        <p class="insights__all"><a class="readmore" href="https://www.linkedin.com/in/imranalisheikh/recent-activity/all/" target="_blank" rel="noopener">View all on LinkedIn</a></p>
       </div>
     </section>
 
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="contact__panel" id="contact-panel" data-photo="">
-        <div class="offices">
-          <address>
-            <h3>Dubai</h3>
-            <p>Office 1406, Marina Plaza<br>Dubai Marina</p>
-            <p><a href="tel:+97143989055">+971 4 398 9055</a></p>
-          </address>
-          <address>
-            <h3>London</h3>
-            <p>71–75 Shelton Street<br>Covent Garden, WC2H 9JQ</p>
-            <p><a href="tel:+442039055501">+44 20 3905 5501</a></p>
-          </address>
+    <section class="band band--navy contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <header class="section-head section-head--centre" data-reveal>
+          <p class="eyebrow eyebrow--rule">Let's connect</p>
+          <h2 id="contact-title">Start the conversation</h2>
+          <p>For investment, advisory, board and speaking enquiries.</p>
+        </header>
+
+        <div class="panel" data-reveal>
+          <div class="panel__aside">
+            <p class="eyebrow">Offices</p>
+            <address>
+              <h3>Dubai</h3>
+              <p>Office 1406, Marina Plaza<br>Dubai Marina</p>
+              <p><a href="tel:+97143989055">+971 4 398 9055</a></p>
+            </address>
+            <address>
+              <h3>London</h3>
+              <p>71–75 Shelton Street<br>Covent Garden, WC2H 9JQ</p>
+              <p><a href="tel:+442039055501">+44 20 3905 5501</a></p>
+            </address>
+          </div>
+
+          <form class="form" id="contact-form" data-to="enquiries@blackoakglobal.com">
+            <div class="field">
+              <label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="f-phone">Phone (optional)</label>
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-message">Message</label>
+              <textarea id="f-message" name="message" rows="4" required></textarea>
+            </div>
+            <div class="form__foot">
+              <button class="btn btn--gold" type="submit">Send message</button>
+              <p class="form__note" id="form-status" role="status">Opens your email app with the message ready to send.</p>
+            </div>
+          </form>
         </div>
-      </div>
-
-      <div class="contact__body" data-reveal>
-        <p class="eyebrow">Let's connect</p>
-        <h2 id="contact-title">Contact Imran</h2>
-        <p class="contact__lead">For investment, advisory, board and speaking enquiries.</p>
-
-        <form class="form" id="contact-form" data-to="enquiries@blackoakglobal.com">
-          <div class="field">
-            <label for="f-name">Name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="f-email">Email</label>
-              <input id="f-email" name="email" type="email" autocomplete="email" required>
-            </div>
-            <div class="field">
-              <label for="f-phone">Phone (optional)</label>
-              <input id="f-phone" name="phone" type="tel" autocomplete="tel">
-            </div>
-          </div>
-          <div class="field">
-            <label for="f-message">Message</label>
-            <textarea id="f-message" name="message" rows="4" required></textarea>
-          </div>
-          <div class="form__foot">
-            <button class="btn btn--solid" type="submit">Send message</button>
-            <p class="form__note" id="form-status" role="status">Opens your email app with the message ready to send.</p>
-          </div>
-        </form>
 
         <p class="contact__direct">
           Or write to <a href="mailto:enquiries@blackoakglobal.com">enquiries@blackoakglobal.com</a>,
@@ -535,33 +550,34 @@
   </main>
 
   <footer class="footer">
-    <div class="wrap footer__grid">
-      <div class="footer__brand">
-        <p class="footer__name">Imran A. Sheikh</p>
-        <p>Investor, adviser and board member. Founder of BlackOak Global.</p>
-      </div>
-      <nav aria-label="Explore">
-        <h2>Explore</h2>
+    <div class="wrap">
+      <a class="footer__mono" href="#top" aria-label="Back to the top">
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <circle cx="32" cy="32" r="30.5"/>
+          <text x="32" y="41" text-anchor="middle">IS</text>
+        </svg>
+      </a>
+      <nav class="footer__nav" aria-label="Footer">
         <a href="#about">About</a>
         <a href="#expertise">Expertise</a>
+        <a href="#footprint">Footprint</a>
         <a href="#career">Career</a>
         <a href="#recognition">Recognition</a>
         <a href="#insights">Insights</a>
         <a href="#contact">Contact</a>
       </nav>
-      <nav aria-label="Elsewhere">
-        <h2>Elsewhere</h2>
+      <p class="footer__motto">Investor <i>•</i> Adviser <i>•</i> Board member</p>
+      <p class="footer__elsewhere">
         <a href="https://www.linkedin.com/in/imranalisheikh/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://www.blackoakglobal.com/" target="_blank" rel="noopener">BlackOak Global</a>
-      </nav>
-    </div>
-    <div class="wrap footer__legal">
-      <p>© <span id="year">2026</span> Imran A. Sheikh. All rights reserved.</p>
-      <a href="#top">Back to top</a>
+        <a href="mailto:enquiries@blackoakglobal.com">Email</a>
+      </p>
+      <div class="footer__legal">
+        <p>© <span id="year">2026</span> Imran A. Sheikh. All rights reserved.</p>
+        <a href="#top">Back to top</a>
+      </div>
     </div>
   </footer>
-
-  <a class="float" id="float" href="#contact">Let's connect</a>
 
   <script src="/js/main.js" defer></script>
 </body>
