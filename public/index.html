@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,300..600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="/assets/img/hero.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="preload" as="image" href="/assets/img/intro-poster.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="/css/styles.css?v=5">
 
   <!-- Sections fade in as they are reached, but only when scripts are running. -->
   <script>document.documentElement.classList.add('js');</script>
@@ -80,15 +80,13 @@
   <main id="main">
 
     <section class="hero" id="top">
-      <div class="hero__media">
-        <!-- Placeholder photograph. A short looping video can replace it: see README. -->
-        <img src="/assets/img/hero.jpg" alt="" width="2400" height="1350" fetchpriority="high">
-      </div>
-      <figure class="hero__portrait">
-        <picture>
-          <source srcset="/assets/imran_sheikh.avif" type="image/avif">
-          <img src="/assets/imran_sheikh.jpg" alt="Imran A. Sheikh" width="1280" height="800" fetchpriority="high">
-        </picture>
+      <!-- The banner's backdrop is the film itself, painted small and blurred by main.js. -->
+      <div class="hero__backdrop" aria-hidden="true"><canvas id="film-backdrop" width="54" height="96"></canvas></div>
+      <!-- The intro film on the right. Its edges fade into the blurred backdrop. -->
+      <figure class="hero__film" id="film">
+        <video id="film-video" autoplay muted loop playsinline preload="metadata" poster="/assets/img/intro-poster.jpg" width="478" height="850" aria-label="Imran A. Sheikh speaking on a panel. The film plays without sound and has captions.">
+          <source src="/assets/Iman_Intro_video.mp4" type="video/mp4">
+        </video>
       </figure>
       <div class="hero__inner">
         <p class="eyebrow eyebrow--onimage">Founder and Chief Executive, BlackOak Global</p>
@@ -579,6 +577,6 @@
     </div>
   </footer>
 
-  <script src="/js/main.js" defer></script>
+  <script src="/js/main.js?v=5" defer></script>
 </body>
 </html>

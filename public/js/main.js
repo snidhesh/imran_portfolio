@@ -53,6 +53,82 @@
     });
   }
 
+  /* ---------- Intro film in the banner ----------
+     Plays silently on a loop with no controls. It stops once the banner has
+     scrolled out of view and starts again when it comes back. */
+
+  const film = document.getElementById('film');
+  const filmVideo = document.getElementById('film-video');
+
+  if (film && filmVideo) {
+    const play = () => {
+      if (reducedMotion) return; // visitors who asked for less motion keep the still frame
+      const started = filmVideo.play();
+      if (started && started.catch) started.catch(() => {});
+    };
+
+    if (reducedMotion) {
+      filmVideo.removeAttribute('autoplay');
+      filmVideo.pause();
+    }
+
+    // Some browsers hold a muted film back until asked; ask once it has loaded.
+    filmVideo.addEventListener('loadeddata', () => { if (filmVideo.paused) play(); });
+    if (filmVideo.paused) play();
+
+    // The banner's backdrop: each frame of the film is painted onto a very small
+    // canvas, which the stylesheet stretches and blurs. Painting each frame
+    // faintly over the last softens the cuts between shots.
+    const backdrop = document.getElementById('film-backdrop');
+    const ctx = backdrop && backdrop.getContext ? backdrop.getContext('2d') : null;
+
+    if (ctx) {
+      let painted = false;
+      const paint = (source) => {
+        ctx.globalAlpha = painted ? 0.14 : 1;
+        try {
+          ctx.drawImage(source, 0, 0, backdrop.width, backdrop.height);
+          painted = true;
+        } catch (e) {}
+      };
+
+      // Until the film has a frame ready, use its still.
+      if (filmVideo.poster) {
+        const still = new Image();
+        still.onload = () => { if (!painted) paint(still); };
+        still.src = filmVideo.poster;
+      }
+
+      if ('requestVideoFrameCallback' in HTMLVideoElement.prototype) {
+        const onFrame = () => {
+          paint(filmVideo);
+          filmVideo.requestVideoFrameCallback(onFrame);
+        };
+        filmVideo.requestVideoFrameCallback(onFrame);
+      } else {
+        let last = 0;
+        const tick = (now) => {
+          if (!filmVideo.paused && filmVideo.readyState >= 2 && now - last > 40) {
+            paint(filmVideo);
+            last = now;
+          }
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) play();
+          else filmVideo.pause();
+        },
+        { threshold: 0.15 }
+      ).observe(film);
+    }
+  }
+
   /* ---------- Fade in on scroll, and figures that count up ---------- */
 
   function countUp(el) {

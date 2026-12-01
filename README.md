@@ -7,10 +7,11 @@ public/            everything that gets deployed
   index.html       all page content
   404.html         "page not found" screen
   css/styles.css   colours and type are set once at the top of this file
-  js/main.js       header, menu, fade-in, counters, form
+  js/main.js       header, menu, intro film, fade-in, counters, form
   assets/          portrait and favicon
   assets/img/      photographs (placeholders for now, see below)
 vercel.json        Vercel settings (serve public/, security headers, caching)
+preview.py         local preview server (not deployed)
 ```
 
 Design references, chosen by the client: dukeandduchess-int.com (navy and gold, full-screen opening photograph, numbered rows beside a photograph) and rh-45.com (centred wordmark, uneven two-column photo collage, news cards). The site borrows their layout ideas and uses one open font, DM Sans, throughout (the client asked for the same typeface as the top bar everywhere); it does not reuse their images, wording or marks.
@@ -18,10 +19,12 @@ Design references, chosen by the client: dukeandduchess-int.com (navy and gold, 
 ## Preview locally
 
 ```sh
-python3 -m http.server 4173 -d public
+python3 preview.py
 ```
 
-Then open http://localhost:4173.
+Then open http://localhost:4173. Use this rather than `python3 -m http.server`: that one cannot send part of a file on request, which Safari needs before it will play the intro film, and it lets browsers hold on to an old stylesheet after an edit, which makes the page look broken (for example, the film in the wrong place).
+
+The stylesheet and script links in `index.html` and `404.html` end in `?v=5`. Raise that number whenever you change `styles.css` or `main.js`; it makes every browser fetch the new file instead of reusing one it saved earlier.
 
 ## Deploy to Vercel
 
@@ -38,12 +41,12 @@ After the first deploy, once the final address is known, set `og:image` in `publ
 
 ## Photographs
 
-The portrait is the client's own, and four images come from Imran's own LinkedIn posts (marked below). **Every other file in `public/assets/img/` is a placeholder** and should be replaced with the client's photography before launch. To swap one, save the new photo under the same file name; nothing else needs to change. Aim for at least 1600px wide (2400px for `hero.jpg` and `statement.jpg`), and update the `alt` text in `index.html` where the photo shows a named place.
+Four images come from Imran's own LinkedIn posts (marked below). **Every other file in `public/assets/img/` is a placeholder** and should be replaced with the client's photography before launch. To swap one, save the new photo under the same file name; nothing else needs to change. Aim for at least 1600px wide (2400px for `statement.jpg`), and update the `alt` text in `index.html` where the photo shows a named place.
 
 | File | Where it appears | Placeholder shows |
 | --- | --- | --- |
-| `assets/imran_sheikh.avif` (+ `.jpg`) | Opening screen, right-hand side | Client portrait. 1280 × 800; a larger original would be sharper. Replace both files together. |
-| `img/hero.jpg` | Opening screen, behind the portrait | Dubai Marina at dusk |
+| `assets/imran_sheikh.avif` (+ `.jpg`) | Not shown on the page; used only as the link-preview image (`og:image`) | Client portrait, 1280 × 800. |
+| `Iman_Intro_video.mp4` (+ `img/intro-poster.jpg`) | Opening screen: the whole banner | Client's intro film: Imran speaking on a panel. See "Intro film" below. |
 | `img/ips-speaking.jpg` | About | **From LinkedIn.** Imran on stage at International Property Show Dubai 2026. 800px wide; ask for the original. |
 | `img/investor.jpg` | Expertise 01 | Glass towers from below |
 | `img/adviser.jpg` | Expertise 02 | Notes and coffee at a table |
@@ -55,9 +58,17 @@ The portrait is the client's own, and four images come from Imran's own LinkedIn
 | `img/briefing.jpg`, `ips-panel.jpg`, `spears.jpg` | Insights cards | **From LinkedIn.** BlackOak's Prime Capital Index chart, the IPS Dubai panel, and the Spear's index graphic |
 | `img/coast.jpg` | Insights card (Ras Al Khaimah article) | The Dubai coast |
 
-On the opening screen the portrait's left edge fades out and the city photograph behind it darkens to the grey of the portrait's studio backdrop, so the two look like one picture. That grey is `--backdrop` on `.hero` in the stylesheet. If the portrait is replaced with one shot against a different background, change `--backdrop` to match its background colour (three numbers: red, green, blue), otherwise a faint edge will show.
+### Intro film
 
-The opening screen can show a short looping video instead of a still, as on the first reference site. Replace the `<img>` inside `.hero__media` with `<video autoplay muted loop playsinline poster="/assets/img/hero.jpg">` and add `.hero__media video` beside `.hero__media img` in the stylesheet.
+`public/assets/Iman_Intro_video.mp4` (portrait, 478 × 850, 28 seconds, 5.7 MB) is the opening banner. Because it is portrait-format it cannot fill a wide screen without losing most of the picture, so it plays on the right at the full height of the banner, and a blurred live copy of it fills the rest behind the name. The film's left and top edges fade out so the sharp picture melts into the blurred one. On phones the name comes first and the film follows at full width.
+
+It plays silently on a loop with no buttons (the client asked for the sound and pause buttons to be removed), so its sound is never heard on the site. It stops by itself once the banner scrolls out of view. Visitors who have asked their device to reduce motion see a still frame instead.
+
+To replace the film, save the new one under the same file name. If its shape is not 478 × 850, change the `0.5624` in `--film-w` on `.hero` in the stylesheet to the new width divided by height. The still shown while the film loads is `img/intro-poster.jpg`; to remake it from a new film:
+
+```sh
+ffmpeg -ss 6 -i public/assets/Iman_Intro_video.mp4 -frames:v 1 -q:v 3 public/assets/img/intro-poster.jpg
+```
 
 ### Placeholder sources
 
@@ -65,7 +76,6 @@ All placeholders were found through Openverse and are published under CC0 1.0 (p
 
 | File | Source | Author |
 | --- | --- | --- |
-| `hero.jpg` | [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=157421301) | Maaroo24 |
 | `statement.jpg` | [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=82583102) | Robert Bock |
 | `investor.jpg` | [WordPress Photo Directory](https://wordpress.org/photos/photo/1516849a67/) | Rakesh Lawaju |
 | `dubai.jpg` | [WordPress Photo Directory](https://wordpress.org/photos/photo/109645e1f0/) | iffikhan30 |
